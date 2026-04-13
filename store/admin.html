@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin · Davidutzuu HUB</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    html, body { height: 100%; overflow: hidden; }
+    #loginScreen { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .login-box { background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; padding: 2.5rem; width: 100%; max-width: 360px; text-align: center; }
+    .login-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+    .login-box h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 0.3rem; }
+    .login-box p { color: var(--muted); font-size: 0.85rem; margin-bottom: 1.5rem; }
+    .login-input { width: 100%; background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem 1rem; color: var(--text); font-size: 0.9rem; font-family: inherit; outline: none; margin-bottom: 0.8rem; transition: border-color 0.2s; display: block; }
+    .login-input:focus { border-color: var(--light); }
+    .login-error { color: #f87171; font-size: 0.8rem; margin-bottom: 0.8rem; display: none; }
+    .login-btn { width: 100%; padding: 0.85rem; border: none; border-radius: 8px; cursor: pointer; background: linear-gradient(135deg, var(--primary), var(--light)); color: #fff; font-size: 0.95rem; font-weight: 700; font-family: inherit; }
+
+    #adminPanel { display: none; height: 100vh; flex-direction: column; }
+    #adminPanel.active { display: flex; }
+
+    .admin-topbar { display: flex; align-items: center; gap: 1rem; padding: 0.8rem 1.5rem; background: var(--bg2); border-bottom: 1px solid var(--border); flex-shrink: 0; }
+    .admin-topbar .logo { font-size: 1.1rem; font-weight: 900; color: #fff; }
+    .admin-topbar .logo span { color: var(--light); }
+    .tab-btns { display: flex; gap: 0.5rem; margin-left: 1rem; }
+    .tab-btn { background: var(--bg3); border: 1px solid var(--border); color: var(--muted); padding: 0.4rem 1rem; border-radius: 7px; font-size: 0.85rem; font-weight: 600; cursor: pointer; font-family: inherit; transition: all 0.2s; }
+    .tab-btn.active { background: rgba(168,85,247,0.15); border-color: var(--light); color: var(--light); }
+    .admin-body { flex: 1; display: flex; overflow: hidden; }
+
+    /* CHAT TAB */
+    .tab-content { display: none; flex: 1; overflow: hidden; }
+    .tab-content.active { display: flex; }
+    .sidebar { width: 280px; min-width: 280px; background: var(--bg2); border-right: 1px solid var(--border); display: flex; flex-direction: column; }
+    .sidebar-top { padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+    .sidebar-top h3 { font-size: 0.88rem; font-weight: 800; }
+    .chat-count-badge { background: rgba(168,85,247,0.15); color: var(--light); border: 1px solid rgba(168,85,247,0.3); font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.6rem; border-radius: 20px; }
+    .chat-list { flex: 1; overflow-y: auto; }
+    .chat-empty { padding: 2rem; text-align: center; color: var(--muted); font-size: 0.85rem; }
+    .cli { padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.15s; display: flex; align-items: center; gap: 0.8rem; }
+    .cli:hover { background: var(--bg3); }
+    .cli.active { background: rgba(168,85,247,0.1); border-left: 3px solid var(--light); }
+    .cli-av { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; color: #fff; }
+    .cli-body { flex: 1; min-width: 0; }
+    .cli-name { font-size: 0.85rem; font-weight: 700; }
+    .cli-prev { font-size: 0.73rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cli-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 0.3rem; flex-shrink: 0; }
+    .cli-time { font-size: 0.68rem; color: var(--muted); }
+    .unread { width: 8px; height: 8px; background: var(--light); border-radius: 50%; }
+    .chat-area { flex: 1; display: flex; flex-direction: column; background: var(--bg); }
+    .no-sel { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; color: var(--muted); }
+    .no-sel span { font-size: 3rem; }
+    .ca-header { padding: 0.9rem 1.5rem; border-bottom: 1px solid var(--border); background: var(--bg2); display: flex; align-items: center; gap: 1rem; flex-shrink: 0; }
+    .ca-header h3 { font-size: 1rem; font-weight: 700; }
+    .ca-header p { color: var(--muted); font-size: 0.78rem; }
+    .ca-del-btn { margin-left: auto; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.25); color: #f87171; border-radius: 7px; padding: 0.35rem 0.8rem; font-size: 0.75rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .ca-msgs { flex: 1; overflow-y: auto; padding: 1.2rem 1.5rem; display: flex; flex-direction: column; gap: 0.7rem; }
+    .amsg { display: flex; flex-direction: column; gap: 0.15rem; }
+    .amsg.user { align-items: flex-start; }
+    .amsg.seller { align-items: flex-end; }
+    .amsg-sender { font-size: 0.7rem; color: var(--muted); }
+    .amsg-bubble { max-width: 72%; padding: 0.6rem 0.9rem; border-radius: 12px; font-size: 0.85rem; line-height: 1.55; word-break: break-word; }
+    .amsg.user .amsg-bubble { background: var(--bg3); border: 1px solid var(--border); border-bottom-left-radius: 3px; }
+    .amsg.seller .amsg-bubble { background: linear-gradient(135deg, var(--primary), var(--light)); color: #fff; border-bottom-right-radius: 3px; }
+    .amsg-time { font-size: 0.67rem; color: var(--muted); }
+    .ca-input-wrap { padding: 0.9rem 1.5rem; border-top: 1px solid var(--border); background: var(--bg2); display: flex; gap: 0.7rem; flex-shrink: 0; }
+    #adminInput { flex: 1; background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 0.7rem 1rem; color: var(--text); font-size: 0.88rem; font-family: inherit; outline: none; transition: border-color 0.2s; }
+    #adminInput:focus { border-color: var(--light); }
+    .ca-send { background: linear-gradient(135deg, var(--primary), var(--light)); border: none; color: #fff; border-radius: 8px; padding: 0 1.3rem; cursor: pointer; font-size: 0.88rem; font-weight: 700; font-family: inherit; white-space: nowrap; }
+
+    /* LISTINGS TAB */
+    .listings-tab { flex: 1; overflow-y: auto; padding: 2rem; display: flex; gap: 2rem; align-items: flex-start; }
+    .add-form { background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; width: 360px; flex-shrink: 0; }
+    .add-form h3 { font-size: 1rem; font-weight: 800; margin-bottom: 1.2rem; }
+    .form-group { margin-bottom: 0.9rem; }
+    .form-group label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 0.3rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .form-input { width: 100%; background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 0.7rem 0.9rem; color: var(--text); font-size: 0.88rem; font-family: inherit; outline: none; transition: border-color 0.2s; }
+    .form-input:focus { border-color: var(--light); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+    .platform-checks { display: flex; gap: 1rem; }
+    .plat-check { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; cursor: pointer; }
+    .plat-check input { accent-color: var(--light); width: 15px; height: 15px; cursor: pointer; }
+    .badge-select { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .badge-opt { background: var(--bg3); border: 1px solid var(--border); color: var(--muted); padding: 0.3rem 0.8rem; border-radius: 6px; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+    .badge-opt.selected { border-color: var(--light); color: var(--light); background: rgba(168,85,247,0.1); }
+    .form-submit { width: 100%; padding: 0.85rem; border: none; border-radius: 8px; cursor: pointer; background: linear-gradient(135deg, var(--primary), var(--light)); color: #fff; font-size: 0.95rem; font-weight: 700; font-family: inherit; margin-top: 0.5rem; transition: opacity 0.2s; }
+    .form-submit:hover { opacity: 0.85; }
+    .listings-list { flex: 1; }
+    .listings-list h3 { font-size: 1rem; font-weight: 800; margin-bottom: 1rem; }
+    .admin-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.2rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 1rem; }
+    .admin-card-info { flex: 1; min-width: 0; }
+    .admin-card-title { font-size: 0.9rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .admin-card-meta { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+    .admin-card-price { font-size: 1.1rem; font-weight: 900; background: linear-gradient(135deg, var(--light), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; flex-shrink: 0; }
+    .admin-card-del { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.25); color: #f87171; border-radius: 7px; padding: 0.35rem 0.8rem; font-size: 0.75rem; font-weight: 700; cursor: pointer; font-family: inherit; flex-shrink: 0; }
+    .no-listings { color: var(--muted); font-size: 0.88rem; padding: 1rem 0; }
+  </style>
+</head>
+<body>
+
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-icon">&#128274;</div>
+    <h2>Admin Panel</h2>
+    <p>Davidutzuu HUB · Seller Dashboard</p>
+    <input type="password" id="passInput" class="login-input" placeholder="Parola admin..." onkeydown="if(event.key==='Enter')doLogin()" />
+    <div class="login-error" id="loginErr">Parola gresita!</div>
+    <button class="login-btn" onclick="doLogin()">Intra</button>
+  </div>
+</div>
+
+<div id="adminPanel">
+  <div class="admin-topbar">
+    <div class="logo">Davidutzuu<span>HUB</span></div>
+    <div class="tab-btns">
+      <button class="tab-btn active" onclick="switchTab('chat')">&#128172; Chat-uri</button>
+      <button class="tab-btn" onclick="switchTab('listings')">&#127918; Conturi</button>
+    </div>
+  </div>
+  <div class="admin-body">
+
+    <!-- CHAT TAB -->
+    <div class="tab-content active" id="tab-chat">
+      <div class="sidebar">
+        <div class="sidebar-top">
+          <h3>&#128172; Conversatii</h3>
+          <span class="chat-count-badge" id="chatCount">0</span>
+        </div>
+        <div class="chat-list" id="chatList"><div class="chat-empty">Niciun chat inca...</div></div>
+      </div>
+      <div class="chat-area" id="chatArea">
+        <div class="no-sel"><span>&#128172;</span><p>Selecteaza un chat</p></div>
+      </div>
+    </div>
+
+    <!-- LISTINGS TAB -->
+    <div class="tab-content" id="tab-listings">
+      <div class="listings-tab">
+        <div class="add-form">
+          <h3>&#43; Adauga Cont Nou</h3>
+          <div class="form-group">
+            <label>Titlu cont</label>
+            <input type="text" class="form-input" id="f-title" placeholder="FA-49 · Travis · Astro..." />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Pret (€)</label>
+              <input type="number" class="form-input" id="f-price" placeholder="50" />
+            </div>
+            <div class="form-group">
+              <label>Pret (RON)</label>
+              <input type="number" class="form-input" id="f-ron" placeholder="250" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>V-Bucks</label>
+            <input type="number" class="form-input" id="f-vbucks" placeholder="500" />
+          </div>
+          <div class="form-group">
+            <label>Poze (nume fisiere, separate cu virgula)</label>
+            <input type="text" class="form-input" id="f-imgs" placeholder="1.jpg, 2.jpg, 3.jpg" />
+          </div>
+          <div class="form-group">
+            <label>Platforme linkable</label>
+            <div class="platform-checks">
+              <label class="plat-check"><input type="checkbox" id="f-ps" checked /> PS</label>
+              <label class="plat-check"><input type="checkbox" id="f-xbox" checked /> Xbox</label>
+              <label class="plat-check"><input type="checkbox" id="f-nin" checked /> Nintendo</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Badge</label>
+            <div class="badge-select">
+              <div class="badge-opt selected" onclick="selectBadge(this,'hot')">&#128293; HOT</div>
+              <div class="badge-opt" onclick="selectBadge(this,'new')">&#10024; NOU</div>
+              <div class="badge-opt" onclick="selectBadge(this,'pro')">&#128081; PREMIUM</div>
+            </div>
+          </div>
+          <button class="form-submit" onclick="addListing()">Adauga pe Site</button>
+        </div>
+        <div class="listings-list">
+          <h3>Conturi active</h3>
+          <div id="adminListings"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const PASS = 'dasdr5fge435a6D#@WE#R@GHT&YJ*EK(L0aodl3%WA^DAS&DAWK(IDkl,3w24k823490p-{}AWd\\';
+  let activeId = null, knownMsgCount = 0, pollTimer = null;
+  let selectedBadge = 'hot';
+
+  function doLogin() {
+    if (document.getElementById('passInput').value === PASS) {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('adminPanel').classList.add('active');
+      refreshSidebar(); refreshListings();
+      pollTimer = setInterval(poll, 2000);
+    } else { document.getElementById('loginErr').style.display = 'block'; }
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-'+tab).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // ---- CHAT ----
+  function getChats() { return JSON.parse(localStorage.getItem('hub_chats')||'{}'); }
+  function saveChats(c) { localStorage.setItem('hub_chats', JSON.stringify(c)); }
+  function poll() { refreshSidebar(); if (activeId) appendNewMsgs(activeId); }
+
+  function refreshSidebar() {
+    const chats = getChats(); const keys = Object.keys(chats);
+    document.getElementById('chatCount').textContent = keys.length;
+    const list = document.getElementById('chatList');
+    if (!keys.length) { list.innerHTML = '<div class="chat-empty">Niciun chat inca...</div>'; return; }
+    keys.sort((a,b) => { const la=chats[a].messages.length?chats[a].messages[chats[a].messages.length-1].ts||0:0; const lb=chats[b].messages.length?chats[b].messages[chats[b].messages.length-1].ts||0:0; return lb-la; });
+    list.innerHTML = '';
+    keys.forEach(id => {
+      const c = chats[id]; const last = c.messages[c.messages.length-1];
+      const hasUnread = c.messages.some(m => m.from==='user' && !m.read);
+      const div = document.createElement('div'); div.className = 'cli'+(activeId===id?' active':'');
+      div.innerHTML = `<div class="cli-av">${c.name[0].toUpperCase()}</div><div class="cli-body"><div class="cli-name">${c.name}</div><div class="cli-prev">${last?last.text:'Niciun mesaj'}</div></div><div class="cli-meta"><div class="cli-time">${last?last.time:''}</div>${hasUnread&&activeId!==id?'<div class="unread"></div>':''}</div>`;
+      div.onclick = () => selectChat(id); list.appendChild(div);
+    });
+  }
+
+  function selectChat(id) { activeId = id; knownMsgCount = 0; markRead(id); renderChatArea(id); refreshSidebar(); }
+  function markRead(id) { const c = getChats(); if(!c[id]) return; c[id].messages.forEach(m=>m.read=true); saveChats(c); }
+
+  function renderChatArea(id) {
+    const c = getChats()[id]; if (!c) return;
+    const area = document.getElementById('chatArea');
+    area.innerHTML = `<div class="ca-header"><div class="cli-av" style="width:34px;height:34px;font-size:0.8rem">${c.name[0].toUpperCase()}</div><div><h3>${c.name}</h3><p>Metoda: ${c.method}</p></div><button class="ca-del-btn" onclick="deleteChat('${id}')">&#128465; Sterge</button></div><div class="ca-msgs" id="caMsgs"></div><div class="ca-input-wrap"><input type="text" id="adminInput" placeholder="Raspunde lui ${c.name}..." onkeydown="if(event.key==='Enter')adminSend()" /><button class="ca-send" onclick="adminSend()">Trimite &#10148;</button></div>`;
+    renderAllMsgs(id);
+  }
+
+  function renderAllMsgs(id) {
+    const c = getChats()[id]; if (!c) return;
+    const el = document.getElementById('caMsgs'); if (!el) return;
+    el.innerHTML = ''; c.messages.forEach(m => el.appendChild(buildMsg(m, c.name)));
+    el.scrollTop = el.scrollHeight; knownMsgCount = c.messages.length;
+  }
+
+  function appendNewMsgs(id) {
+    const c = getChats()[id]; if (!c) return;
+    const el = document.getElementById('caMsgs'); if (!el) return;
+    if (c.messages.length <= knownMsgCount) return;
+    c.messages.slice(knownMsgCount).forEach(m => { m.read=true; el.appendChild(buildMsg(m, c.name)); });
+    saveChats(getChats()); el.scrollTop = el.scrollHeight; knownMsgCount = c.messages.length; refreshSidebar();
+  }
+
+  function buildMsg(m, name) {
+    const div = document.createElement('div'); div.className = 'amsg '+(m.from==='user'?'user':'seller');
+    div.innerHTML = `<div class="amsg-sender">${m.from==='user'?name:'Tu (Seller)'}</div><div class="amsg-bubble">${m.text}</div><div class="amsg-time">${m.time}</div>`;
+    return div;
+  }
+
+  function adminSend() {
+    const input = document.getElementById('adminInput'); if (!input||!activeId) return;
+    const val = input.value.trim(); if (!val) return;
+    const chats = getChats(); if (!chats[activeId]) return;
+    chats[activeId].messages.push({from:'seller',text:val,time:new Date().toLocaleTimeString('ro',{hour:'2-digit',minute:'2-digit'}),ts:Date.now(),read:true});
+    saveChats(chats); input.value = ''; appendNewMsgs(activeId); input.focus();
+  }
+
+  function deleteChat(id) {
+    if (!confirm('Stergi conversatia?')) return;
+    const c = getChats(); delete c[id]; saveChats(c);
+    if (activeId===id) { activeId=null; knownMsgCount=0; document.getElementById('chatArea').innerHTML='<div class="no-sel"><span>&#128172;</span><p>Selecteaza un chat</p></div>'; }
+    refreshSidebar();
+  }
+
+  // ---- LISTINGS ----
+  function getListings() { return JSON.parse(localStorage.getItem('hub_listings')||'[]'); }
+  function saveListings(l) { localStorage.setItem('hub_listings', JSON.stringify(l)); }
+
+  function selectBadge(el, val) {
+    document.querySelectorAll('.badge-opt').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected'); selectedBadge = val;
+  }
+
+  function addListing() {
+    const title = document.getElementById('f-title').value.trim();
+    const price = document.getElementById('f-price').value.trim();
+    const ron = document.getElementById('f-ron').value.trim();
+    const vbucks = document.getElementById('f-vbucks').value.trim();
+    const imgs = document.getElementById('f-imgs').value.split(',').map(s=>s.trim()).filter(Boolean);
+    if (!title || !price) { alert('Pune titlul si pretul!'); return; }
+    const listing = {
+      id: 'l_'+Date.now(), title, price, ron, vbucks, imgs,
+      ps: document.getElementById('f-ps').checked,
+      xbox: document.getElementById('f-xbox').checked,
+      nin: document.getElementById('f-nin').checked,
+      badge: selectedBadge
+    };
+    const listings = getListings(); listings.push(listing); saveListings(listings);
+    document.getElementById('f-title').value = '';
+    document.getElementById('f-price').value = '';
+    document.getElementById('f-ron').value = '';
+    document.getElementById('f-vbucks').value = '';
+    document.getElementById('f-imgs').value = '';
+    refreshListings();
+    alert('Cont adaugat! Reincarca store/index.html sa il vezi.');
+  }
+
+  function deleteListing(id) {
+    if (!confirm('Stergi contul?')) return;
+    saveListings(getListings().filter(l => l.id !== id));
+    refreshListings();
+  }
+
+  function refreshListings() {
+    const listings = getListings();
+    const el = document.getElementById('adminListings');
+    if (!listings.length) { el.innerHTML = '<div class="no-listings">Niciun cont adaugat inca.</div>'; return; }
+    el.innerHTML = listings.map(l => `
+      <div class="admin-card">
+        <div class="admin-card-info">
+          <div class="admin-card-title">${l.title}</div>
+          <div class="admin-card-meta">${l.vbucks?l.vbucks+' V-Bucks · ':''} ${l.imgs.length} poze · PS:${l.ps?'✓':'✗'} Xbox:${l.xbox?'✓':'✗'} Nin:${l.nin?'✓':'✗'}</div>
+        </div>
+        <div class="admin-card-price">${l.price}€</div>
+        <button class="admin-card-del" onclick="deleteListing('${l.id}')">&#128465;</button>
+      </div>`).join('');
+  }
+</script>
+</body>
+</html>

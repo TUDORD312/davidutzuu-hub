@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Davidutzuu HUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="#" class="logo">Davidutzuu<span>HUB</span></a>
+      <div class="nav-search">
+        <span class="search-icon">&#128269;</span>
+        <input type="text" placeholder="Cauta produse..." />
+      </div>
+    </div>
+    <div class="nav-right">
+      <a href="https://discord.gg/R6HvjdJfm3" target="_blank" class="nav-discord">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.03.056a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+        Discord
+      </a>
+    </div>
+  </nav>
+
+  <div class="hero-banner">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge">&#9889; #1 Marketplace Romania</div>
+      <h1>Cumpara<br><span>Conturi Fortnite</span></h1>
+      <p>Conturi Fortnite cu skinuri rare, OG si full acces. Garantat 100%.</p>
+      <div class="hero-stats">
+        <div class="hstat"><strong>3</strong><span>Produse</span></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><strong>24/7</strong><span>Support</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="categories">
+    <button class="cat active" data-cat="all">Toate</button>
+    <button class="cat" data-cat="og">&#127918; Conturi FN</button>
+    <button class="cat" data-cat="nitro">&#128142; Discord Nitro</button>
+  </div>
+
+  <main class="listings">
+
+    <!-- CARD 1 -->
+    <div class="listing-card" data-cat="og">
+      <div class="card-header">
+        <div class="game-tag">&#127918; Fortnite</div>
+        <div class="card-badge hot">&#128293; HOT</div>
+      </div>
+      <div class="card-slideshow" onclick="openLightbox(this)">
+        <img class="slide active" src="1.jpg" /><img class="slide" src="2.jpg" /><img class="slide" src="3.jpg" />
+        <img class="slide" src="4.jpg" /><img class="slide" src="5.jpg" /><img class="slide" src="6.jpg" />
+        <img class="slide" src="7.jpg" /><img class="slide" src="8.jpg" /><img class="slide" src="9.jpg" /><img class="slide" src="10.jpg" />
+        <button class="slide-btn prev" onclick="event.stopPropagation();slideMove(this,-1)">&#8249;</button>
+        <button class="slide-btn next" onclick="event.stopPropagation();slideMove(this,1)">&#8250;</button>
+        <div class="slide-counter"></div>
+      </div>
+      <div class="card-body">
+        <h3>FA-49 · Travis · Astro · Midas · Safe · Dead — Perfect for Travis Lover</h3>
+        <div class="acc-checks">
+          <div class="acc-check"><span class="check-green">&#9989;</span> FULL ACCESS</div>
+          <div class="acc-check"><span class="check-green">&#9989;</span> FRESH MAIL</div>
+        </div>
+        <div class="acc-divider"></div>
+        <div class="acc-info">
+          <div class="acc-info-row"><span class="vbucks-icon">&#9432;</span><span>Available V-Bucks: <strong>500</strong></span></div>
+          <div class="acc-info-row"><span class="price-icon">&#128178;</span><span>Price: <strong>50€</strong> / RON <strong>250</strong></span></div>
+        </div>
+        <div class="acc-divider"></div>
+        <div class="acc-platforms">
+          <div class="platform-row"><span class="plat-icon ps">&#9654;</span><span>PlayStation</span><span class="link-badge">linkable &#10003;</span></div>
+          <div class="platform-row"><span class="plat-icon xbox">&#9632;</span><span>Xbox</span><span class="link-badge">linkable &#10003;</span></div>
+          <div class="platform-row"><span class="plat-icon nin">&#9670;</span><span>Nintendo</span><span class="link-badge">linkable &#10003;</span></div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="seller"><div class="seller-avatar">D</div><div><div class="seller-name">Davidutzuu</div><div class="seller-rating">&#11088; 5.0 (24 recenzii)</div></div></div>
+        <div class="card-right"><div class="price">50€</div><a href="#" class="btn-buy" onclick="openCheckout(event,'FA-49 · Travis · Astro · Midas','50€')">Cumpara</a></div>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="listing-card" data-cat="og">
+      <div class="card-header">
+        <div class="game-tag">&#127918; Fortnite</div>
+        <div class="card-badge new">&#10024; NOU</div>
+      </div>
+      <div class="card-slideshow" onclick="openLightbox(this)">
+        <img class="slide active" src="11.jpg" /><img class="slide" src="12.jpg" /><img class="slide" src="13.jpg" />
+        <img class="slide" src="14.jpg" /><img class="slide" src="15.jpg" /><img class="slide" src="16.jpg" />
+        <img class="slide" src="17.jpg" /><img class="slide" src="18.jpg" /><img class="slide" src="19.jpg" />
+        <button class="slide-btn prev" onclick="event.stopPropagation();slideMove(this,-1)">&#8249;</button>
+        <button class="slide-btn next" onclick="event.stopPropagation();slideMove(this,1)">&#8250;</button>
+        <div class="slide-counter"></div>
+      </div>
+      <div class="card-body">
+        <h3>FA-106 · Sweaty · Safe · Deadd — Perfect for Start!</h3>
+        <div class="acc-checks">
+          <div class="acc-check"><span class="check-green">&#9989;</span> FULL ACCESS</div>
+          <div class="acc-check"><span class="check-green">&#9989;</span> FRESH MAIL</div>
+        </div>
+        <div class="acc-divider"></div>
+        <div class="acc-info">
+          <div class="acc-info-row"><span class="vbucks-icon">&#9432;</span><span>Available V-Bucks: <strong>500</strong></span></div>
+          <div class="acc-info-row"><span class="price-icon">&#128178;</span><span>Price: <strong>45€</strong> / RON <strong>225</strong></span></div>
+        </div>
+        <div class="acc-divider"></div>
+        <div class="acc-platforms">
+          <div class="platform-row"><span class="plat-icon ps">&#9654;</span><span>PlayStation</span><span class="link-badge">linkable &#10003;</span></div>
+          <div class="platform-row"><span class="plat-icon xbox">&#9632;</span><span>Xbox</span><span class="link-badge-no">not linkable &#10007;</span></div>
+          <div class="platform-row"><span class="plat-icon nin">&#9670;</span><span>Nintendo</span><span class="link-badge">linkable &#10003;</span></div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="seller"><div class="seller-avatar">D</div><div><div class="seller-name">Davidutzuu</div><div class="seller-rating">&#11088; 5.0 (12 recenzii)</div></div></div>
+        <div class="card-right"><div class="price">45€</div><a href="#" class="btn-buy" onclick="openCheckout(event,'FA-106 · Sweaty · Safe · Deadd','45€')">Cumpara</a></div>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="listing-card" data-cat="og">
+      <div class="card-header">
+        <div class="game-tag">&#127918; Fortnite</div>
+        <div class="card-badge new">&#10024; NOU</div>
+      </div>
+      <div class="card-slideshow" onclick="openLightbox(this)">
+        <img class="slide active" src="20.jpg" /><img class="slide" src="21.jpg" /><img class="slide" src="22.jpg" />
+        <img class="slide" src="23.jpg" /><img class="slide" src="24.jpg" /><img class="slide" src="25.jpg" />
+        <img class="slide" src="26.jpg" /><img class="slide" src="27.jpg" /><img class="slide" src="28.jpg" /><img class="slide" src="29.jpg" />
+        <button class="slide-btn prev" onclick="event.stopPropagation();slideMove(this,-1)">&#8249;</button>
+        <button class="slide-btn next" onclick="event.stopPropagation();slideMove(this,1)">&#8250;</button>
+        <div class="slide-counter"></div>
+      </div>
+      <div class="card-body">
+        <h3>FA-106 · Sweaty · Safe · Deadd — Perfect for Start! #2</h3>
+        <div class="acc-checks">
+          <div class="acc-check"><span class="check-green">&#9989;</span> FULL ACCESS</div>
+          <div class="acc-check"><span class="check-green">&#9989;</span> FRESH MAIL</div>
+        </div>
+        <div class="acc-divider"></div>
+        <div class="acc-info">
+          <div class="acc-info-row"><span class="vbucks-icon">&#9432;</span><span>Available V-Bucks: <strong>300</strong></span></div>
+          <div class="acc-info-row"><span class="price-icon">&#128178;</span><span>Price: <strong>20€</strong> / RON <strong>100</strong></span></div>
+        </div>
+        <div class="acc-divider"></div>
+        <div class="acc-platforms">
+          <div class="platform-row"><span class="plat-icon ps">&#9654;</span><span>PlayStation</span><span class="link-badge">linkable &#10003;</span></div>
+          <div class="platform-row"><span class="plat-icon xbox">&#9632;</span><span>Xbox</span><span class="link-badge">linkable &#10003;</span></div>
+          <div class="platform-row"><span class="plat-icon nin">&#9670;</span><span>Nintendo</span><span class="link-badge">linkable &#10003;</span></div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="seller"><div class="seller-avatar">D</div><div><div class="seller-name">Davidutzuu</div><div class="seller-rating">&#11088; 5.0 (8 recenzii)</div></div></div>
+        <div class="card-right"><div class="price">20€</div><a href="#" class="btn-buy" onclick="openCheckout(event,'FA-106 · Sweaty · Safe · Deadd #2','20€')">Cumpara</a></div>
+      </div>
+    </div>
+
+    <!-- NITRO CARD -->
+    <div class="listing-card" data-cat="nitro">
+      <div class="card-header">
+        <div class="game-tag nitro-tag">&#128142; Discord</div>
+        <div class="card-badge new">&#10024; NOU</div>
+      </div>
+      <div class="card-body">
+        <h3>Discord Nitro Basic 1 Luna</h3>
+        <div class="acc-checks">
+          <div class="acc-check"><span class="check-green">&#9989;</span> Livrare Instant</div>
+        </div>
+        <div class="acc-divider"></div>
+        <div class="acc-info">
+          <div class="acc-info-row"><span class="price-icon">&#128178;</span><span>Price: <strong>5€</strong> / RON <strong>25</strong></span></div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="seller"><div class="seller-avatar">D</div><div><div class="seller-name">Davidutzuu</div><div class="seller-rating">&#11088; 5.0 (18 recenzii)</div></div></div>
+        <div class="card-right"><div class="price">5€</div><a href="#" class="btn-buy" onclick="openCheckout(event,'Discord Nitro 1 Luna','5€')">Cumpara</a></div>
+      </div>
+    </div>
+
+  </main>
+
+  <div class="trust-bar">
+    <div class="trust-item">&#128274; Plati Securizate</div>
+    <div class="trust-item">&#9889; Livrare Instant</div>
+    <div class="trust-item">&#128736; Suport 24/7</div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-logo">Davidutzuu<span>HUB</span></div>
+    <p>&#169; 2026 DavidutzuuHUB. Toate drepturile rezervate.</p>
+    <a href="https://discord.gg/R6HvjdJfm3" target="_blank">Discord</a>
+    <a href="admin.html" style="color:var(--border);font-size:0.7rem;margin-top:0.3rem">&#9679;</a>
+  </footer>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="checkout-modal" id="checkoutModal">
+    <div class="checkout-overlay" onclick="closeCheckout()"></div>
+    <div class="checkout-box">
+      <button class="checkout-close" onclick="closeCheckout()">&#10005;</button>
+      <div class="checkout-header">
+        <div class="checkout-title">Finalizeaza Comanda</div>
+        <div class="checkout-product" id="checkoutProduct"></div>
+        <div class="checkout-price" id="checkoutPrice"></div>
+      </div>
+      <div class="checkout-divider"></div>
+      <div class="checkout-methods-title">Alege metoda de plata</div>
+      <div class="checkout-methods">
+        <a href="#" class="checkout-method" onclick="selectMethod(event,'PayPal')"><span class="method-icon" style="color:#009cde">&#128179;</span><span>PayPal</span><span class="method-arrow">&#8250;</span></a>
+        <a href="#" class="checkout-method" onclick="selectMethod(event,'Card (Stripe)')"><span class="method-icon" style="color:#635bff">&#128179;</span><span>Card (Stripe)</span><span class="method-arrow">&#8250;</span></a>
+        <a href="#" class="checkout-method" onclick="selectMethod(event,'Revolut')"><span class="method-icon" style="color:#191c1f">&#128179;</span><span>Revolut</span><span class="method-arrow">&#8250;</span></a>
+        <a href="#" class="checkout-method" onclick="selectMethod(event,'Crypto')"><span class="method-icon" style="color:#f7931a">&#9711;</span><span>Crypto (BTC/ETH/USDT)</span><span class="method-arrow">&#8250;</span></a>
+        <a href="#" class="checkout-method" onclick="selectMethod(event,'Paysafecard')"><span class="method-icon" style="color:#e2001a">&#127183;</span><span>Paysafecard <span style="color:var(--muted);font-size:0.75rem;font-weight:400">(16 cifre RO)</span></span><span class="method-arrow">&#8250;</span></a>
+        <a href="https://discord.gg/R6HvjdJfm3" target="_blank" class="checkout-method"><span class="method-icon" style="color:#5865f2">&#128172;</span><span>Discord</span><span class="method-arrow">&#8250;</span></a>
+      </div>
+      <p class="checkout-note">&#128274; Plata securizata · Garantie 24h · Suport activ</p>
+    </div>
+  </div>
+
+
+  <script>
+    function openCheckout(e, name, price) {
+      e.preventDefault();
+      document.getElementById('checkoutProduct').textContent = name;
+      document.getElementById('checkoutPrice').textContent = price;
+      document.getElementById('checkoutModal').classList.add('active');
+    }
+    function closeCheckout() { document.getElementById('checkoutModal').classList.remove('active'); }
+    function selectMethod(e, method) { e.preventDefault(); closeCheckout(); openChat(method); }
+
+    // CHAT
+    let activeChatId = null, chatPollTimer = null, chatKnownCounts = {};
+    window.addEventListener('load', () => { if (JSON.parse(localStorage.getItem('hub_my_chats')||'[]').length > 0) showChatBtn(); });
+    function showChatBtn() {
+      if (document.getElementById('chatReopenBtn')) return;
+      const btn = document.createElement('button');
+      btn.id = 'chatReopenBtn'; btn.className = 'chat-reopen-btn';
+      btn.innerHTML = '&#128172; Chat'; btn.onclick = () => toggleChatList();
+      document.body.appendChild(btn);
+    }
+    function toggleChatList() {
+      const existing = document.getElementById('chatListPopup');
+      if (existing) { existing.remove(); return; }
+      const myChats = JSON.parse(localStorage.getItem('hub_my_chats')||'[]');
+      const allChats = JSON.parse(localStorage.getItem('hub_chats')||'{}');
+      if (!myChats.length) return;
+      const popup = document.createElement('div');
+      popup.id = 'chatListPopup'; popup.className = 'chat-list-popup';
+      popup.innerHTML = '<div class="clp-header">Conversatiile mele</div>' +
+        myChats.map(id => { const c = allChats[id]; if (!c) return ''; const last = c.messages[c.messages.length-1]; return `<div class="clp-item" onclick="openExistingChat('${id}')"><div class="clp-av">${c.name[0].toUpperCase()}</div><div class="clp-info"><div class="clp-name">${c.name} · ${c.method}</div><div class="clp-prev">${last?last.text:'Niciun mesaj'}</div></div></div>`; }).join('') +
+        '<div class="clp-new" onclick="document.getElementById(\'chatListPopup\').remove()">+ Chat nou</div>';
+      document.body.appendChild(popup);
+    }
+    function openExistingChat(id) {
+      document.getElementById('chatListPopup')?.remove();
+      activeChatId = id;
+      const c = JSON.parse(localStorage.getItem('hub_chats')||'{}')[id];
+      if (c) buildChatBox(id, c.method, true);
+    }
+    function openChat(method) {
+      document.getElementById('chatListPopup')?.remove();
+      buildChatBox('chat_'+Date.now(), method, false);
+    }
+    function buildChatBox(chatId, method, restore) {
+      document.getElementById('chatBox')?.remove();
+      const box = document.createElement('div'); box.id = 'chatBox'; box.className = 'chat-box';
+      box.innerHTML = `<div class="chat-header"><div class="chat-header-left"><div class="chat-avatar">D</div><div><div class="chat-name">Davidutzuu</div><div class="chat-status"><span class="chat-dot"></span> Online</div></div></div><div style="display:flex;gap:0.4rem"><button class="chat-close-btn" onclick="toggleChatList()">&#9776;</button><button class="chat-close-btn" onclick="minimizeChat()">&#8211;</button></div></div>
+        <div id="chatNameAsk" style="padding:1rem;display:${restore?'none':'block'}"><p style="color:var(--muted);font-size:0.85rem;margin-bottom:0.8rem">Cum te numesti?</p><div style="display:flex;gap:0.5rem"><input type="text" id="chatNameInput" class="chat-input" placeholder="Numele tau..." style="flex:1" onkeydown="if(event.key==='Enter')startChat('${chatId}','${method}')" /><button class="chat-send" onclick="startChat('${chatId}','${method}')">&#10148;</button></div></div>
+        <div class="chat-messages" id="chatMessages" style="display:${restore?'flex':'none'}"></div>
+        <div class="chat-input-row" id="chatInputRow" style="display:${restore?'flex':'none'}"><input type="text" id="chatInput" class="chat-input" placeholder="Scrie un mesaj..." onkeydown="if(event.key==='Enter')sendMsg('${chatId}')" /><button class="chat-send" onclick="sendMsg('${chatId}')">&#10148;</button></div>`;
+      document.body.appendChild(box);
+      setTimeout(() => box.classList.add('active'), 10);
+      if (restore) { activeChatId = chatId; loadChatHistory(chatId); startPoll(chatId); document.getElementById('chatInput')?.focus(); }
+      else document.getElementById('chatNameInput')?.focus();
+    }
+    function minimizeChat() { const b = document.getElementById('chatBox'); if(b){b.classList.remove('active');setTimeout(()=>b.remove(),300);} showChatBtn(); }
+    function startChat(chatId, method) {
+      const name = document.getElementById('chatNameInput').value.trim(); if (!name) return;
+      const chats = JSON.parse(localStorage.getItem('hub_chats')||'{}');
+      chats[chatId] = {name, method, messages:[]}; localStorage.setItem('hub_chats', JSON.stringify(chats));
+      const my = JSON.parse(localStorage.getItem('hub_my_chats')||'[]'); if (!my.includes(chatId)) my.push(chatId); localStorage.setItem('hub_my_chats', JSON.stringify(my));
+      activeChatId = chatId;
+      document.getElementById('chatNameAsk').style.display = 'none';
+      document.getElementById('chatMessages').style.display = 'flex';
+      document.getElementById('chatInputRow').style.display = 'flex';
+      addSellerMsg(chatId, getMethodMsg(method)); document.getElementById('chatInput').focus(); startPoll(chatId); showChatBtn();
+    }
+    function loadChatHistory(id) {
+      const c = JSON.parse(localStorage.getItem('hub_chats')||'{}')[id]; if (!c) return;
+      const el = document.getElementById('chatMessages'); if (!el) return;
+      el.innerHTML = ''; c.messages.forEach(m => el.innerHTML += `<div class="chat-msg ${m.from==='user'?'user':'seller'}"><div class="chat-bubble">${m.text}</div><div class="chat-time">${m.time}</div></div>`);
+      el.scrollTop = el.scrollHeight; chatKnownCounts[id] = c.messages.length;
+    }
+    function startPoll(id) {
+      if (chatPollTimer) clearInterval(chatPollTimer);
+      const c = JSON.parse(localStorage.getItem('hub_chats')||'{}')[id];
+      chatKnownCounts[id] = c ? c.messages.length : 0;
+      chatPollTimer = setInterval(() => checkSellerReply(id), 2000);
+    }
+    function getMethodMsg(m) { return {'PayPal':'Salut! Pentru PayPal trimite plata la [paypal-link]. Dupa confirmare iti trimit contul! 🙏','Card (Stripe)':'Salut! Pentru card trimite-mi un mesaj si iti trimit link-ul Stripe! 💳','Revolut':'Salut! Pentru Revolut trimite banii la @[revolut-tag]. Dupa confirmare iti trimit contul! ✅','Crypto':'Salut! Pentru Crypto trimite la: [crypto-address]. Specifica moneda! 🔐','Paysafecard':'Salut! Pentru Paysafecard trimite codul de 16 cifre pe mail: [email]. Garantat 100%! 🎮'}[m] || 'Salut! Cum te pot ajuta? 👋'; }
+    function addSellerMsg(id, text) {
+      const el = document.getElementById('chatMessages'); if (!el) return;
+      const time = new Date().toLocaleTimeString('ro',{hour:'2-digit',minute:'2-digit'});
+      el.innerHTML += `<div class="chat-msg seller"><div class="chat-bubble">${text}</div><div class="chat-time">${time}</div></div>`; el.scrollTop = el.scrollHeight;
+      const chats = JSON.parse(localStorage.getItem('hub_chats')||'{}');
+      if (chats[id]) { chats[id].messages.push({from:'seller',text,time,ts:Date.now()}); localStorage.setItem('hub_chats',JSON.stringify(chats)); chatKnownCounts[id]=chats[id].messages.length; }
+    }
+    function sendMsg(id) {
+      const input = document.getElementById('chatInput'); const val = input.value.trim(); if (!val) return;
+      const el = document.getElementById('chatMessages');
+      const time = new Date().toLocaleTimeString('ro',{hour:'2-digit',minute:'2-digit'});
+      el.innerHTML += `<div class="chat-msg user"><div class="chat-bubble">${val}</div><div class="chat-time">${time}</div></div>`; input.value = ''; el.scrollTop = el.scrollHeight;
+      const chats = JSON.parse(localStorage.getItem('hub_chats')||'{}');
+      if (chats[id]) { chats[id].messages.push({from:'user',text:val,time,ts:Date.now()}); localStorage.setItem('hub_chats',JSON.stringify(chats)); chatKnownCounts[id]=chats[id].messages.length; }
+    }
+    function checkSellerReply(id) {
+      const chats = JSON.parse(localStorage.getItem('hub_chats')||'{}'); if (!chats[id]) return;
+      const all = chats[id].messages; const known = chatKnownCounts[id]||0; if (all.length <= known) return;
+      const el = document.getElementById('chatMessages');
+      if (el && activeChatId === id) { all.slice(known).forEach(m => { if(m.from==='seller') el.innerHTML += `<div class="chat-msg seller"><div class="chat-bubble">${m.text}</div><div class="chat-time">${m.time}</div></div>`; }); el.scrollTop = el.scrollHeight; }
+      chatKnownCounts[id] = all.length;
+    }
+
+    // Load dynamic listings from admin
+    function loadDynamicListings() {
+      const listings = JSON.parse(localStorage.getItem('hub_listings')||'[]');
+      const container = document.querySelector('.listings');
+      listings.forEach(l => {
+        const badgeMap = { hot: '<div class="card-badge hot">&#128293; HOT</div>', new: '<div class="card-badge new">&#10024; NOU</div>', pro: '<div class="card-badge pro">&#128081; PREMIUM</div>' };
+        const slides = l.imgs.length ? l.imgs.map((img,i) => `<img class="slide${i===0?' active':''}" src="${img}" />`).join('') : '';
+        const slideshow = slides ? `<div class="card-slideshow" onclick="openLightbox(this)">${slides}<button class="slide-btn prev" onclick="event.stopPropagation();slideMove(this,-1)">&#8249;</button><button class="slide-btn next" onclick="event.stopPropagation();slideMove(this,1)">&#8250;</button><div class="slide-counter"></div></div>` : '';
+        const card = document.createElement('div');
+        card.className = 'listing-card'; card.dataset.cat = 'og';
+        card.innerHTML = `
+          <div class="card-header"><div class="game-tag">&#127918; Fortnite</div>${badgeMap[l.badge]||badgeMap.new}</div>
+          ${slideshow}
+          <div class="card-body">
+            <h3>${l.title}</h3>
+            <div class="acc-checks"><div class="acc-check"><span class="check-green">&#9989;</span> FULL ACCESS</div><div class="acc-check"><span class="check-green">&#9989;</span> FRESH MAIL</div></div>
+            <div class="acc-divider"></div>
+            <div class="acc-info">
+              ${l.vbucks?`<div class="acc-info-row"><span class="vbucks-icon">&#9432;</span><span>Available V-Bucks: <strong>${l.vbucks}</strong></span></div>`:''}
+              <div class="acc-info-row"><span class="price-icon">&#128178;</span><span>Price: <strong>${l.price}€</strong>${l.ron?' / RON <strong>'+l.ron+'</strong>':''}</span></div>
+            </div>
+            <div class="acc-divider"></div>
+            <div class="acc-platforms">
+              <div class="platform-row"><span class="plat-icon ps">&#9654;</span><span>PlayStation</span><span class="${l.ps?'link-badge':'link-badge-no'}">${l.ps?'linkable ✓':'not linkable ✗'}</span></div>
+              <div class="platform-row"><span class="plat-icon xbox">&#9632;</span><span>Xbox</span><span class="${l.xbox?'link-badge':'link-badge-no'}">${l.xbox?'linkable ✓':'not linkable ✗'}</span></div>
+              <div class="platform-row"><span class="plat-icon nin">&#9670;</span><span>Nintendo</span><span class="${l.nin?'link-badge':'link-badge-no'}">${l.nin?'linkable ✓':'not linkable ✗'}</span></div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="seller"><div class="seller-avatar">D</div><div><div class="seller-name">Davidutzuu</div><div class="seller-rating">&#11088; 5.0</div></div></div>
+            <div class="card-right"><div class="price">${l.price}€</div><a href="#" class="btn-buy" onclick="openCheckout(event,'${l.title}','${l.price}€')">Cumpara</a></div>
+          </div>`;
+        container.appendChild(card);
+        if (slides) updateCounter(card.querySelector('.card-slideshow'));
+      });
+    }
+    loadDynamicListings();
+
+    // Category filter
+    document.querySelectorAll('.cat').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        document.querySelectorAll('.listing-card').forEach(card => { card.style.display = (cat==='all'||card.dataset.cat===cat)?'flex':'none'; });
+      });
+    });
+
+    // Slideshow
+    document.querySelectorAll('.card-slideshow').forEach(ss => updateCounter(ss));
+    function updateCounter(ss) { const slides = ss.querySelectorAll('.slide'); const i = [...slides].findIndex(s=>s.classList.contains('active')); const c = ss.querySelector('.slide-counter'); if(c) c.textContent=(i+1)+' / '+slides.length; }
+    function slideMove(btn, dir) { const ss = btn.closest('.card-slideshow'); const slides = ss.querySelectorAll('.slide'); let i=[...slides].findIndex(s=>s.classList.contains('active')); slides[i].classList.remove('active'); i=(i+dir+slides.length)%slides.length; slides[i].classList.add('active'); updateCounter(ss); }
+
+    // Lightbox
+    function openLightbox(ss) {
+      const slides = ss.querySelectorAll('.slide'); let idx=[...slides].findIndex(s=>s.classList.contains('active')); const srcs=[...slides].map(s=>s.src);
+      const lb = document.createElement('div'); lb.className='lightbox';
+      lb.innerHTML=`<div class="lb-overlay"></div><div class="lb-content"><img src="${srcs[idx]}" class="lb-img" /><button class="lb-btn lb-prev">&#8249;</button><button class="lb-btn lb-next">&#8250;</button><div class="lb-counter">${idx+1} / ${srcs.length}</div><button class="lb-close">&#10005;</button></div>`;
+      document.body.appendChild(lb);
+      lb.querySelector('.lb-overlay').onclick = () => lb.remove();
+      lb.querySelector('.lb-close').onclick = () => lb.remove();
+      lb.querySelector('.lb-prev').onclick = () => { idx=(idx-1+srcs.length)%srcs.length; lb.querySelector('.lb-img').src=srcs[idx]; lb.querySelector('.lb-counter').textContent=(idx+1)+' / '+srcs.length; };
+      lb.querySelector('.lb-next').onclick = () => { idx=(idx+1)%srcs.length; lb.querySelector('.lb-img').src=srcs[idx]; lb.querySelector('.lb-counter').textContent=(idx+1)+' / '+srcs.length; };
+      document.onkeydown = e => { if(e.key==='ArrowLeft')lb.querySelector('.lb-prev').click(); if(e.key==='ArrowRight')lb.querySelector('.lb-next').click(); if(e.key==='Escape')lb.remove(); };
+    }
+  </script>
+</body>
+</html>
